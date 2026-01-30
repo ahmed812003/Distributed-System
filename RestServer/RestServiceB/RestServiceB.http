@@ -1,0 +1,6 @@
+@RestServiceB_HostAddress = http://localhost:5018
+
+GET {{RestServiceB_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

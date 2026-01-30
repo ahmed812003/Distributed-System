@@ -1,0 +1,110 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject GrpcClientService grpcClientService
+
+<PageTitle>Home</PageTitle>
+
+<div class="container mt-5">
+    @if(error != string.Empty)
+    {
+        <div class="alert alert-danger text-center" role="alert">
+            Error: <strong>@error</strong>
+        </div>
+    }
+    
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title text-center mb-4">
+                        gRPC Calculator
+                    </h5>
+
+                    <!-- Sum Section -->
+                    <div class="mb-3">
+                        <label class="form-label">Number A</label>
+                        <input type="number"
+                        class="form-control"
+                        @bind="numberA"
+                        placeholder="Enter first number" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Number B</label>
+                        <input type="number"
+                        class="form-control"
+                        @bind="numberB"
+                        placeholder="Enter second number" />
+                    </div>
+
+                    <button class="btn btn-primary w-100 mb-3"
+                    @onclick="CallGrpcServiceForComputeSum">
+                        Calculate Sum
+                    </button>
+
+                    <div class="alert alert-info text-center" role="alert">
+                        Result: <strong>@result</strong>
+                    </div>
+
+                    <hr />
+
+                    <!-- Greeting Section -->
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text"
+                        class="form-control"
+                        @bind="name"
+                        placeholder="Enter your name" />
+                    </div>
+
+                    <button class="btn btn-success w-100 mb-3"
+                    @onclick="CallGrpcServiceForSayHallo">
+                        Get Message
+                    </button>
+
+                    <div class="alert alert-secondary text-center" role="alert">
+                        Message: <strong>@message</strong>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@code {
+    private int numberA;
+    private int numberB;
+    private int result;
+    private string name = string.Empty;
+    private string message = string.Empty;
+    private string error = string.Empty;
+    private async Task CallGrpcServiceForComputeSum()
+    {
+        try
+        {
+            result = await grpcClientService.CallGrpcServer(numberA, numberB);
+        }
+        catch(Exception ex)
+        {
+            error = ex.Message;
+        }
+        
+    }
+
+    private async Task CallGrpcServiceForSayHallo()
+    {
+        try
+        {
+            message = await grpcClientService.CallGrpcServer(name);
+        }
+        catch(Exception ex)
+        {
+            error = ex.Message;
+        }
+    }
+}

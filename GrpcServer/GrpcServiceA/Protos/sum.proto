@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcServiceA";
+
+package sum;
+
+service Calculator {
+  rpc ComputeSum (SumRequest) returns (SumReply);
+}
+
+message SumRequest {
+  int32 firstNumber = 1;
+  int32 secondNumber = 2;
+}
+
+message SumReply {
+  int32 sum = 1;
+}
